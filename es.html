@@ -532,10 +532,6 @@ footer a{color:var(--muted)}
         <button type="button" data-id="eswFTr5r0po" data-title="Proyecto destacado: Museo Nacional de Libia"><img src="assets/muze-video.jpg" alt="" loading="lazy" width="800" height="450"><span>▶ Reproducir la grabación de la inauguración</span></button>
         <p>Se reproduce desde YouTube; al iniciarlo se cargan cookies de YouTube. <a href="https://www.youtube.com/watch?v=eswFTr5r0po" rel="noopener">Ver en YouTube</a></p>
       </div>
-      <div class="yt">
-        <button type="button" data-fb="1A2b2AMxEs" data-fbhref="https://www.facebook.com/share/v/1A2b2AMxEs/" data-title="Proyecto destacado: Museo Nacional de Libia (Facebook)"><img src="assets/muze-video.jpg" alt="" loading="lazy" width="800" height="450"><span>▶ Reproducir el video de la inauguración (Facebook)</span></button>
-        <p>Se reproduce desde Facebook; al iniciarlo se cargan cookies de Facebook. <a href="https://www.facebook.com/share/v/1A2b2AMxEs/" rel="noopener">Ver en Facebook</a></p>
-      </div>
       <h3 class="subhead">Trabajos recientes en Turquía</h3>
       <div class="slates">
         <article class="slate">
@@ -898,8 +894,7 @@ footer a{color:var(--muted)}
   [].forEach.call(document.querySelectorAll('.yt button'),function(b){
     b.addEventListener('click',function(){
       var f=document.createElement('iframe');
-      if(b.getAttribute('data-fbhref')){f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(b.getAttribute('data-fbhref'))+'&show_text=false&autoplay=true&width=800';}
-      else{f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';}
+      f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';
       f.title=b.getAttribute('data-title');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
       b.parentNode.replaceChild(f,b);f.focus();
     });
