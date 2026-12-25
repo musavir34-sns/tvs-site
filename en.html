@@ -531,6 +531,10 @@ footer a{color:var(--muted)}
         <button type="button" data-id="eswFTr5r0po" data-title="Featured project: Libya National Museum"><img src="assets/muze-video.jpg" alt="" loading="lazy" width="800" height="450"><span>▶ Play the opening ceremony recording</span></button>
         <p>Plays from YouTube; YouTube cookies load when you start it. <a href="https://www.youtube.com/watch?v=eswFTr5r0po" rel="noopener">Watch on YouTube</a></p>
       </div>
+      <div class="yt">
+        <button type="button" data-fb="1A2b2AMxEs" data-fbhref="https://www.facebook.com/share/v/1A2b2AMxEs/" data-title="Featured project: Libya National Museum (Facebook)"><img src="assets/muze-video.jpg" alt="" loading="lazy" width="800" height="450"><span>▶ Play the opening video (Facebook)</span></button>
+        <p>Plays from Facebook; Facebook cookies load when you start it. <a href="https://www.facebook.com/share/v/1A2b2AMxEs/" rel="noopener">Watch on Facebook</a></p>
+      </div>
       <h3 class="subhead">Recent work in Türkiye</h3>
       <div class="slates">
         <article class="slate">
@@ -893,7 +897,8 @@ footer a{color:var(--muted)}
   [].forEach.call(document.querySelectorAll('.yt button'),function(b){
     b.addEventListener('click',function(){
       var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';
+      if(b.getAttribute('data-fbhref')){f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(b.getAttribute('data-fbhref'))+'&show_text=false&autoplay=true&width=800';}
+      else{f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';}
       f.title=b.getAttribute('data-title');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
       b.parentNode.replaceChild(f,b);f.focus();
     });
